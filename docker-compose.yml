@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    # The application enforces Port 3001 internally across all environments
+    ports:
+      - "3001"
+    volumes:
+      # Strict volume mounting to prevent file leakage between repositories
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      # PREVIEW_URL_PREFIX tells Next.js to rewrite asset paths to prevent CSS 404s
+      - PREVIEW_URL_PREFIX=/preview-${PROJECT_NAME:-default}
